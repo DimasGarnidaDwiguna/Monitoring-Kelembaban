@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dimas IoT Project</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:#0f172a;
+color:#fff;
+padding:20px;
+}
+.container{
+max-width:1200px;
+margin:auto;
+}
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+gap:15px;
+flex-wrap:wrap;
+}
+.title{
+font-size:30px;
+font-weight:bold;
+}
+.badge{
+padding:10px 18px;
+border-radius:30px;
+font-weight:bold;
+}
+.safe{background:#16a34a}
+.alert{background:#dc2626}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+margin-bottom:20px;
+}
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:16px;
+box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+.label{
+font-size:14px;
+opacity:.8;
+margin-bottom:10px;
+}
+.value{
+font-size:36px;
+font-weight:bold;
+}
+.sub{
+margin-top:8px;
+font-size:14px;
+opacity:.8;
+}
+.chartbox{
+background:#1e293b;
+padding:20px;
+border-radius:16px;
+margin-bottom:20px;
+}
+.footer{
+text-align:center;
+opacity:.7;
+margin-top:15px;
+font-size:13px;
+}
+button{
+padding:10px 14px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+<div class="title">dsgarnida_d</div>
+<div id="statusBadge" class="badge safe">SAFE</div>
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="label">Room 1 Humidity</div>
+<div class="value" id="h1">72%</div>
+<div class="sub">Temperature: <span id="t1">27°C</span></div>
+</div>
+
+<div class="card">
+<div class="label">Room 2 Humidity</div>
+<div class="value" id="h2">70%</div>
+<div class="sub">Temperature: <span id="t2">26°C</span></div>
+</div>
+
+<div class="card">
+<div class="label">Fan Status</div>
+<div class="value" id="fan">OFF</div>
+<div class="sub">Auto Control</div>
+</div>
+
+<div class="card">
+<div class="label">Last Update</div>
+<div class="value" style="font-size:22px" id="time">--:--</div>
+<div class="sub">Realtime</div>
+</div>
+</div>
+
+<div class="chartbox">
+<canvas id="myChart"></canvas>
+</div>
+
+<div style="margin-top:15px">
+<button onclick="randomData()">Simulate Data</button>
+</div>
+
+<div class="footer">
+Premium Dashboard Ready Upload • Netlify / GitHub Pages / Vercel
+</div>
+
+</div>
+
+<script>
+const ctx=document.getElementById('myChart');
+
+const chart=new Chart(ctx,{
+type:'line',
+data:{
+labels:['1','2','3','4','5','6'],
+datasets:[
+{
+label:'Room 1 Humidity',
+data:[68,70,72,73,71,72],
+borderWidth:3,
+tension:.4
+},
+{
+label:'Room 2 Humidity',
+data:[65,66,67,69,68,70],
+borderWidth:3,
+tension:.4
+}
+]
+},
+options:{
+responsive:true,
+plugins:{legend:{labels:{color:'white'}}},
+scales:{
+x:{ticks:{color:'white'}},
+y:{ticks:{color:'white'},min:40,max:100}
+}
+}
+});
+
+function updateStatus(v1,v2){
+let max=Math.max(v1,v2);
+let badge=document.getElementById("statusBadge");
+let fan=document.getElementById("fan");
+
+if(max>75){
+badge.innerHTML="ALERT";
+badge.className="badge alert";
+fan.innerHTML="ON";
+}else{
+badge.innerHTML="SAFE";
+badge.className="badge safe";
+fan.innerHTML="OFF";
+}
+}
+
+function randomData(){
+let r1=Math.floor(Math.random()*25)+60;
+let r2=Math.floor(Math.random()*25)+60;
+let t1=Math.floor(Math.random()*6)+25;
+let t2=Math.floor(Math.random()*6)+25;
+
+document.getElementById("h1").innerHTML=r1+"%";
+document.getElementById("h2").innerHTML=r2+"%";
+document.getElementById("t1").innerHTML=t1+"°C";
+document.getElementById("t2").innerHTML=t2+"°C";
+document.getElementById("time").innerHTML=new Date().toLocaleTimeString();
+
+chart.data.datasets[0].data.push(r1);
+chart.data.datasets[1].data.push(r2);
+chart.data.labels.push(chart.data.labels.length+1);
+
+if(chart.data.labels.length>10){
+chart.data.labels.shift();
+chart.data.datasets[0].data.shift();
+chart.data.datasets[1].data.shift();
+}
+
+chart.update();
+updateStatus(r1,r2);
+}
+
+setInterval(randomData,5000);
+updateStatus(72,70);
+</script>
+</body>
+</html>

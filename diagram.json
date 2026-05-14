@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "author": "ChatGPT",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp"
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht"
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd"
+    },
+    {
+      "type": "wokwi-ssd1306",
+      "id": "oled"
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzz"
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led"
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay"
+    }
+  ]
+}
